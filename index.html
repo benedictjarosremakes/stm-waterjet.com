@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STM Waterjet | Precision Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    /* Colours */
+    --color-bg: #F4F6F8;
+    --color-surface: #FFFFFF;
+    --color-text: #1A242B;
+    --color-text-muted: #6A7A87;
+    --color-accent: #009BDF;
+    --color-highlight: #E63946;
+    
+    /* Typography */
+    --font-heading: 'Barlow', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Type Scale */
+    --text-xs: clamp(0.75rem, 1.5vw, 0.875rem);
+    --text-sm: clamp(0.875rem, 1.8vw, 1rem);
+    --text-base: clamp(1rem, 2vw, 1.125rem);
+    --text-lg: clamp(1.125rem, 2.5vw, 1.375rem);
+    --text-xl: clamp(1.375rem, 3vw, 1.75rem);
+    --text-2xl: clamp(1.75rem, 4vw, 2.5rem);
+    --text-3xl: clamp(2.25rem, 5vw, 3.5rem);
+    --text-4xl: clamp(3rem, 7vw, 5rem);
+    
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+    --space-32: 8rem;
+    --section-padding: clamp(4rem, 10vw, 8rem);
+    
+    /* Z-index (Base layers) */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-dropdown: 100;
+    --z-modal: 2000;
+  }
+
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h1 { font-size: var(--text-4xl); letter-spacing: 0.02em; }
+  h2 { font-size: var(--text-3xl); letter-spacing: 0.05em; }
+  h3 { font-size: var(--text-xl); letter-spacing: 0.05em; }
+
+  p { margin-bottom: var(--space-4); }
+  p:last-child { margin-bottom: 0; }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Utility Classes */
+  .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  @media (min-width: 768px) { .container { padding: 0 var(--space-8); } }
+
+  .text-accent { color: var(--color-accent); }
+  .text-muted { color: var(--color-text-muted); }
+  
+  [data-lucide] {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .inline-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+
+  /* Skip Link */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-accent);
+    color: white;
+    padding: 8px;
+    z-index: 9999;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: var(--text-sm);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: var(--z-raised);
+    overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+    z-index: -1;
+  }
+
+  .btn-primary:hover::after {
+    left: 200%;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-text);
+    border: 2px solid var(--color-text);
+  }
+  
+  .btn-secondary:hover {
+    background-color: var(--color-text);
+    color: var(--color-surface);
+  }
+
+  /* Header & Navigation */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(26, 36, 43, 0.1);
+    transition: transform 0.3s ease, padding 0.3s ease;
+    padding: 1rem 0;
+  }
+
+  .site-header.scrolled {
+    padding: 0.5rem 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: 0.05em;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  @media (min-width: 769px) {
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+    }
+    .nav-link {
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-accent);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+  }
+
+  /* Mobile Navigation */
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    right: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1002;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    width: 44px;
+    height: 44px;
+  }
+
+  @media (min-width: 769px) {
+    .nav-toggle {
+      display: none;
+      pointer-events: none;
+    }
+  }
+
+  .hamburger-box {
+    width: 24px;
+    height: 18px;
+    display: inline-block;
+    position: relative;
+  }
+
+  .hamburger-inner, .hamburger-inner::before, .hamburger-inner::after {
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text);
+    position: absolute;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hamburger-inner { top: 50%; transform: translateY(-50%); }
+  .hamburger-inner::before { content: ''; top: -8px; left: 0; }
+  .hamburger-inner::after { content: ''; bottom: -8px; left: 0; }
+
+  .nav-toggle[aria-expanded="true"] .hamburger-inner { background-color: transparent; }
+  .nav-toggle[aria-expanded="true"] .hamburger-inner::before {
+    top: 0; transform: rotate(45deg); background-color: var(--color-surface);
+  }
+  .nav-toggle[aria-expanded="true"] .hamburger-inner::after {
+    bottom: 0; transform: rotate(-45deg); background-color: var(--color-surface);
+  }
+
+  .mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    text-align: center;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    color: var(--color-surface);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 1rem 0;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    background-color: var(--color-text);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(26, 36, 43, 0.7);
+    z-index: 1;
+  }
+
+  .hero-cut {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40vw;
+    height: 40vh;
+    background-color: var(--color-accent);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 100px;
+    right: 5%;
+    width: clamp(80px, 15vw, 150px);
+    z-index: 3;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    color: var(--color-surface);
+    max-width: 800px;
+  }
+
+  .hero-sub {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-4);
+    display: block;
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-8);
+  }
+
+  /* Value Pillars */
+  .section {
+    padding: var(--section-padding) 0;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+  }
+
+  @media (min-width: 768px) {
+    .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .pillars-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .pillar-card {
+    background-color: var(--color-surface);
+    padding: var(--space-8);
+    border-left: 4px solid transparent;
+    box-shadow: 8px 8px 0px #E9ECEF;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .pillar-card:hover {
+    border-left-color: var(--color-accent);
+    transform: translateY(-4px);
+  }
+
+  .pillar-card h3 {
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+
+  .pillar-card p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    flex-grow: 1;
+  }
+
+  /* Product Finder */
+  .product-finder {
+    background-color: var(--color-text);
+    color: var(--color-surface);
+    position: relative;
+  }
+
+  .product-finder-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .product-finder-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .product-finder-content h2 {
+    margin-bottom: var(--space-6);
+  }
+
+  .product-finder-content p {
+    color: #A0ABB3;
+    margin-bottom: var(--space-8);
+    font-size: var(--text-lg);
+  }
+
+  .product-image-wrapper {
+    position: relative;
+    height: 400px;
+    width: 100%;
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .product-image-wrapper {
+      height: 600px;
+      margin-top: -8rem;
+      margin-bottom: -8rem;
+      z-index: var(--z-raised);
+    }
+  }
+
+  .product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* History Section */
+  .history-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .history-grid { grid-template-columns: 5fr 7fr; }
+  }
+
+  .history-content h2 {
+    margin-bottom: var(--space-6);
+  }
+
+  .history-content p {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .history-image {
+    height: 400px;
+    width: 100%;
+    position: relative;
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .history-image {
+      height: 600px;
+    }
+  }
+
+  .history-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    position: relative;
+    background-color: var(--color-surface);
+  }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://www.stm-waterjet.com/wp-content/uploads/stm-waterjet-kontakt-e1667980307526.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+    filter: grayscale(100%);
+    z-index: 0;
+  }
+
+  .contact-container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    padding: var(--space-12);
+    box-shadow: 16px 16px 0px #E9ECEF;
+  }
+
+  .contact-container h2 {
+    margin-bottom: var(--space-8);
+  }
+
+  .form-group {
+    margin-bottom: var(--space-6);
+    position: relative;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: var(--space-4) 0;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--color-text-muted);
+    transition: border-color 0.3s ease;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-bottom-color: var(--color-accent);
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .checkbox-group input[type="checkbox"] {
+    margin-top: 0.3rem;
+    accent-color: var(--color-accent);
+  }
+
+  .checkbox-group label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* Footer */
+  .site-footer {
+    background-color: #11181D;
+    color: #A0ABB3;
+    padding: clamp(4rem, 8vw, 7rem) 0 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    margin-bottom: var(--space-12);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+  }
+
+  .footer-brand .logo {
+    color: var(--color-surface);
+    margin-bottom: var(--space-4);
+    display: block;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #A0ABB3;
+    border-radius: 0;
+    transition: all 0.3s ease;
+  }
+
+  .social-link:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  .footer-heading {
+    font-family: var(--font-heading);
+    color: var(--color-surface);
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-6);
+  }
+
+  .footer-links {
+    list-style: none;
+  }
+
+  .footer-links li {
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-links a:hover, .footer-links button:hover {
+    color: var(--color-surface);
+  }
+
+  .footer-links button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(160, 171, 179, 0.2);
+    padding-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .legal-links {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  /* Modals & Overlays */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(26, 36, 43, 0.8);
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: var(--space-4);
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-content {
+    background-color: var(--color-surface);
+    padding: var(--space-8);
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    box-shadow: 16px 16px 0px rgba(0,0,0,0.2);
+  }
+
+  .modal-overlay.active .modal-content {
+    transform: translateY(0);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+  }
+  .modal-close:hover { color: var(--color-accent); }
+
+  .modal-title {
+    margin-bottom: var(--space-4);
+    padding-right: var(--space-8);
+  }
+
+  /* Cookie Banner */
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-surface);
+    border-top: 4px solid var(--color-accent);
+    padding: var(--space-6);
+    z-index: 1900;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .cookie-banner.visible {
+    transform: translateY(0);
+  }
+
+  .cookie-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .cookie-content {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .cookie-text h3 { margin-bottom: var(--space-2); }
+  .cookie-text p { font-size: var(--text-sm); margin: 0; }
+
+  .cookie-actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  /* Animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition-property: opacity, transform;
+    transition-duration: 0.5s;
+    transition-timing-function: ease;
+  }
+  .reveal[style*="--i"] {
+    transition-delay: calc(var(--i) * 0.07s);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Safe Image Reveal */
+  .reveal-cut img {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .reveal-cut.visible img {
+    clip-path: inset(0 0 0 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-cut img { opacity: 1; transform: none; transition: none; clip-path: inset(0 0 0 0); }
+  }
+</style>
+</head>
+<body>
+<!-- DEMO NOTICE BANNER - benedictjaros.com -->
+<style>
+#__demo_spacer{display:block;}
+#__demo_notice,#__demo_notice *{box-sizing:border-box;margin:0;padding:0;}
+#__demo_notice{
+  position:fixed;top:0;left:0;right:0;z-index:99999;
+  background:rgba(9,9,11,.97);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+#__demo_inner{
+  max-width:1280px;margin:0 auto;
+  padding:0 44px 0 18px;min-height:38px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#__demo_dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:#f5c842;box-shadow:0 0 7px rgba(245,200,66,.55);}
+#__demo_label{color:#f5c842;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;flex-shrink:0;}
+#__demo_divider{color:rgba(255,255,255,.15);font-size:12px;flex-shrink:0;}
+#__demo_text{color:rgba(255,255,255,.45);font-size:11.5px;line-height:1.45;flex:1 1 160px;}
+#__demo_links{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+#__demo_links a{
+  color:rgba(255,255,255,.38);font-size:11px;text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+#__demo_links a:hover{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.4);}
+#__demo_link_sep{color:rgba(255,255,255,.15);font-size:10px;}
+#__demo_close{
+  position:absolute;right:0;top:0;bottom:0;width:40px;
+  background:none;border:none;cursor:pointer;
+  color:rgba(255,255,255,.28);font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  transition:color .15s;
+}
+#__demo_close:hover{color:rgba(255,255,255,.7);}
+@media(max-width:560px){
+  #__demo_inner{padding:7px 44px 7px 14px;gap:6px;}
+  #__demo_text{font-size:11px;flex:1 1 100%;order:3;}
+  #__demo_dot,#__demo_label{order:1;}
+  #__demo_divider{order:2;}
+  #__demo_links{order:4;}
+}
+</style>
+<div id="__demo_spacer"></div>
+<div id="__demo_notice" role="banner" aria-label="Demo notice">
+  <div id="__demo_inner">
+    <span id="__demo_dot"></span>
+    <span id="__demo_label">Demo</span>
+    <span id="__demo_divider">/</span>
+    <span id="__demo_text">Unofficial remake &mdash; not the real website. All content &amp; trademarks belong to their owners.</span>
+    <div id="__demo_links">
+      <a href="https://benedictjaros.com/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
+      <span id="__demo_link_sep">&middot;</span>
+      <a href="https://benedictjaros.com/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    </div>
+  </div>
+  <button id="__demo_close" aria-label="Close demo notice">&#x2715;</button>
+</div>
+<script>
+(function () {
+  var spacer = document.getElementById('__demo_spacer');
+  var b = document.getElementById('__demo_notice');
+  var x = document.getElementById('__demo_close');
+  if (!b || !spacer) return;
+  function sync() { spacer.style.height = b.offsetHeight + 'px'; }
+  function hide() {
+    b.style.display = 'none'; spacer.style.height = '0';
+    try { sessionStorage.setItem('__demo_closed', '1'); } catch (e) {}
+  }
+  try { if (sessionStorage.getItem('__demo_closed')) { b.style.display = 'none'; spacer.style.height = '0'; return; } } catch (e) {}
+  sync();
+  window.addEventListener('resize', function () { if (b.style.display !== 'none') sync(); });
+  if (x) x.addEventListener('click', hide);
+}());
+</script>
+
+
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">STM Waterjet</a>
+      
+      <nav class="desktop-nav">
+        <a href="#werte" class="nav-link">Werte</a>
+        <a href="#systeme" class="nav-link">Systeme</a>
+        <a href="#historie" class="nav-link">Historie</a>
+        <a href="#kontakt" class="btn btn-primary">Kontakt</a>
+      </nav>
+
+      <button class="nav-toggle" aria-expanded="false" aria-label="Menü öffnen" id="navToggle">
+        <span class="hamburger-box">
+          <span class="hamburger-inner"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay">
+    <nav>
+      <ul class="mobile-nav-list">
+        <li><a href="#werte" class="mobile-nav-link">Werte</a></li>
+        <li><a href="#systeme" class="mobile-nav-link">Systeme</a></li>
+        <li><a href="#historie" class="mobile-nav-link">Historie</a></li>
+        <li><a href="#kontakt" class="mobile-nav-link text-accent">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="https://www.stm-waterjet.com/wp-content/uploads/stm-produktionshalle.webp" alt="STM Produktionshalle" class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="hero-cut"></div>
+      <img src="https://www.stm-waterjet.com/wp-content/uploads/50-jahre-stm.png" alt="50 Jahre STM" class="hero-badge">
+      
+      <div class="container relative">
+        <div class="hero-content">
+          <span class="hero-sub">Nobody cuts it better.</span>
+          <h1>50 Jahre STM Waterjet Group</h1>
+          <button class="btn btn-primary inline-icon" data-modal-trigger="produkte">
+            Produkte entdecken <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Pillars -->
+    <section id="werte" class="section">
+      <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar-card reveal" style="--i:0">
+            <h3>Anpassungsfähigkeit</h3>
+            <p>Individuell. Flexibel. Innovativ.</p>
+          </div>
+          <div class="pillar-card reveal" style="--i:1">
+            <h3>Original Austria</h3>
+            <p>Regional. Heimatverbunden. Treu.</p>
+          </div>
+          <div class="pillar-card reveal" style="--i:2">
+            <h3>Materialvielfalt</h3>
+            <p>Vielfältig. Grenzenlos. Überall.</p>
+          </div>
+          <div class="pillar-card reveal" style="--i:3">
+            <h3>Präzision</h3>
+            <p>Sauber. Schonend. Exakt.</p>
+          </div>
+          <div class="pillar-card reveal" style="--i:4">
+            <h3>Umweltbewusstsein</h3>
+            <p>Nachhaltig. Verantwortungsbewusst. Effizient.</p>
+          </div>
+          <div class="pillar-card reveal" style="--i:5">
+            <h3>Traditions-Unternehmen</h3>
+            <p>Persönlich. Traditionell. Zielführend.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Finder -->
+    <section id="systeme" class="section product-finder">
+      <div class="container">
+        <div class="product-finder-grid">
+          <div class="product-finder-content reveal">
+            <h2>Finden Sie Ihr Arbeits-System</h2>
+            <p>Die individuellen Wünsche und Anforderungen unserer Kunden sind für uns das Maß aller Dinge. Wir setzen die einzelnen Komponenten und Bauteile perfekt zusammen.</p>
+            <button class="btn btn-primary" data-modal-trigger="produktfinder">Zum Produktfinder</button>
+          </div>
+          <div class="product-image-wrapper reveal-cut">
+            <img src="https://www.stm-waterjet.com/wp-content/uploads/product-stm-cube.webp" alt="STM Cube Waterjet System">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="historie" class="section">
+      <div class="container">
+        <div class="history-grid">
+          <div class="history-content reveal">
+            <h2>Waschecht Österreich</h2>
+            <p>Seit fast 50 Jahren entwickeln wir an unseren Firmensitzen in Eben im Pongau, Österreich und Reiden, Schweiz mit großer Begeisterung zukunftsfähige Produktionslösungen.</p>
+          </div>
+          <div class="history-image reveal-cut">
+            <img src="https://www.stm-waterjet.com/wp-content/uploads/neues-logo-stm-werk-eben.jpg" alt="STM Werk in Eben">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" class="section contact-section">
+      <div class="contact-bg"></div>
+      <div class="container">
+        <div class="contact-container reveal">
+          <h2>Treten Sie in Kontakt</h2>
+          <form id="contactForm" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <input type="text" id="name" class="form-control" placeholder="Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" class="form-control" placeholder="E-Mail" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="telefon" class="form-control" placeholder="Telefon">
+            </div>
+            <div class="form-group">
+              <input type="text" id="betreff" class="form-control" placeholder="Betreff" required>
+            </div>
+            <div class="form-group">
+              <textarea id="nachricht" class="form-control" placeholder="Nachricht" required></textarea>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="datenschutz" required>
+              <label for="datenschutz">Ich akzeptiere die Datenschutzbestimmungen.</label>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn" disabled>Nachricht senden</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo">STM Waterjet</span>
+          <p>Precision Engineering Meets Digital Elegance. Hochleistungs-Wasserstrahlschneidsysteme aus Österreich.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-nav">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#werte">Werte</a></li>
+            <li><a href="#systeme">Systeme</a></li>
+            <li><a href="#historie">Historie</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-heading">Kontakt</h4>
+          <ul class="footer-links">
+            <li class="inline-icon"><i data-lucide="map-pin"></i> Gewerbegebiet Gasthof Süd 178, 5531 Eben im Pongau</li>
+            <li class="inline-icon"><i data-lucide="phone"></i> +43 6458 200 14</li>
+            <li class="inline-icon"><i data-lucide="mail"></i> info@stm.at</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright">
+          © 2026 STM Waterjet — All original content, images & trademarks are property of their respective owners. Website rebuilt by Benedict Jaros.
+        </div>
+        <div class="legal-links">
+          <button data-modal-trigger="legal" class="nav-link">Impressum</button>
+          <button data-modal-trigger="legal" class="nav-link">Datenschutz</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Banner -->
+  <div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-content">
+      <div class="cookie-text">
+        <h3>Ihre Privatsphäre ist uns wichtig</h3>
+        <p>Wir verwenden Cookies, um Ihnen das beste Erlebnis auf unserer Website zu bieten. Einige sind essenziell, während andere uns helfen, diese Website und Ihre Erfahrung zu verbessern.</p>
+      </div>
+      <div class="cookie-actions">
+        <button class="btn btn-secondary" id="cookieDecline">Nur Essentielle</button>
+        <button class="btn btn-primary" id="cookieAccept">Alle Akzeptieren</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modal-produkte" role="dialog" aria-modal="true" aria-labelledby="modal-produkte-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Schließen"><i data-lucide="x"></i></button>
+      <h3 id="modal-produkte-title" class="modal-title font-heading">Produkte entdecken</h3>
+      <p>This feature will be live once the website is launched and configured. Contact us in the meantime — we'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-produktfinder" role="dialog" aria-modal="true" aria-labelledby="modal-produktfinder-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Schließen"><i data-lucide="x"></i></button>
+      <h3 id="modal-produktfinder-title" class="modal-title font-heading">Produktfinder</h3>
+      <p>This feature will be live once the website is launched and configured. Contact us in the meantime — we'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-legal" role="dialog" aria-modal="true" aria-labelledby="modal-legal-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Schließen"><i data-lucide="x"></i></button>
+      <h3 id="modal-legal-title" class="modal-title font-heading">Rechtliche Hinweise</h3>
+      <p>Diese Website ist ein Demo-Remake und wurde nicht von oder für das Unternehmen erstellt. Die Inhalte dienen ausschließlich Demonstrationszwecken. Für unsere eigenen rechtlichen Informationen:</p>
+      <ul style="list-style: none; margin-top: 1rem;">
+        <li><a href="https://benedictjaros.com/impressum" target="_blank" class="text-accent">Impressum</a></li>
+        <li><a href="https://benedictjaros.com/datenschutz" target="_blank" class="text-accent">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+  // Initialize Lucide Icons
+  lucide.createIcons();
+
+  // Sticky Header
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile Navigation
+  const navToggle = document.getElementById('navToggle');
+  const mobileOverlay = document.getElementById('mobileOverlay');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function toggleMenu() {
+    const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', !isExpanded);
+    mobileOverlay.classList.toggle('active');
+    document.body.style.overflow = isExpanded ? '' : 'hidden';
+  }
+
+  navToggle.addEventListener('click', toggleMenu);
+
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (mobileOverlay.classList.contains('active')) {
+        toggleMenu();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileOverlay.classList.contains('active')) {
+      toggleMenu();
+    }
+  });
+
+  // Scroll Reveal
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.12
+  };
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal, .reveal-cut').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Contact Form Logic
+  const privacyCheckbox = document.getElementById('datenschutz');
+  const submitBtn = document.getElementById('submitBtn');
+  
+  if(privacyCheckbox && submitBtn) {
+    privacyCheckbox.addEventListener('change', (e) => {
+      submitBtn.disabled = !e.target.checked;
+    });
+  }
+
+  // Modals
+  const modalTriggers = document.querySelectorAll('[data-modal-trigger]');
+  const modals = document.querySelectorAll('.modal-overlay');
+  const closeBtns = document.querySelectorAll('.modal-close');
+
+  function openModal(modalId) {
+    const modal = document.getElementById(`modal-${modalId}`);
+    if (modal) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeAllModals() {
+    modals.forEach(modal => {
+      modal.classList.remove('active');
+    });
+    document.body.style.overflow = '';
+  }
+
+  modalTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const modalId = trigger.getAttribute('data-modal-trigger');
+      openModal(modalId);
+    });
+  });
+
+  closeBtns.forEach(btn => {
+    btn.addEventListener('click', closeAllModals);
+  });
+
+  modals.forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeAllModals();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllModals();
+    }
+  });
+
+  // Cookie Banner
+  const cookieBanner = document.getElementById('cookieBanner');
+  const btnAccept = document.getElementById('cookieAccept');
+  const btnDecline = document.getElementById('cookieDecline');
+
+  if (!localStorage.getItem('cookie_consent')) {
+    setTimeout(() => {
+      cookieBanner.classList.add('visible');
+    }, 1000);
+  }
+
+  function handleCookieChoice(choice) {
+    localStorage.setItem('cookie_consent', choice);
+    cookieBanner.classList.remove('visible');
+  }
+
+  btnAccept.addEventListener('click', () => handleCookieChoice('all'));
+  btnDecline.addEventListener('click', () => handleCookieChoice('essential'));
+
+</script>
+</body>
+</html>
